@@ -1,3 +1,4 @@
+
 "use client";
 import React, { useState, useEffect } from "react";
 import { jsPDF } from "jspdf";
@@ -287,117 +288,167 @@ export function LedgerMintWorkspace({ defaultCurrency = "$", defaultTaxRate = 0 
                       <option value="" disabled>Load Client</option>
                       {clients.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
                     </select>
-    mkdir -p lib components
+                  )}
+                  <label className="cursor-pointer text-xs font-bold bg-slate-100 px-2.5 py-1 rounded-lg">
+                    {logoUrl ? "Logo ✓" : "+ Logo"}
+                    <input type="file" accept="image/*" onChange={(e) => { const f = e.target.files?.[0]; if (!f) return; const r = new FileReader(); r.onload = () => setLogoUrl(r.result as string); r.readAsDataURL(f); }} className="hidden" />
+                  </label>
+                </div>
+              ) : (
+                <a href="/pricing" className="text-xs font-bold text-slate-500 hover:text-emerald-700"><Users className="w-3.5 h-3.5 inline" /> Logo &amp; Saved Clients (Pro)</a>
+              )}
+            </div>
 
-cat << 'EOF' > lib/core.ts
-import { createBrowserClient } from "@supabase/ssr";
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label className="text-xs font-bold uppercase text-slate-600">Your Business</label>
+                <input value={bizName} onChange={(e) => setBizName(e.target.value)} className="mt-1 w-full border rounded-xl p-2 text-sm" />
+              </div>
+              <div>
+                <div className="flex justify-between">
+                  <label className="text-xs font-bold uppercase text-slate-600">Client Name</label>
+                  {isPro && userId && (
+                    <button type="button" onClick={async () => { const { data } = await supabase.from("clients").insert({ user_id: userId, name: clientName, email: clientEmail, default_currency: currency }).select().single(); if (data) setClients([data, ...clients]); }} className="text-[11px] font-bold text-emerald-700"><BookmarkPlus className="w-3 h-3 inline" /> Save</button>
+                  )}
+                </div>
+                <input value={clientName} onChange={(e) => setClientName(e.target.value)} className="mt-1 w-full border rounded-xl p-2 text-sm" />
+              </div>
+              <div>
+                <label className="text-xs font-bold uppercase text-slate-600">Document #</label>
+                <input value={docNum} onChange={(e) => setDocNum(e.target.value)} className="mt-1 w-full border rounded-xl p-2 text-sm" />
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                <div>
+                  <label className="text-xs font-bold uppercase text-slate-600">Currency</label>
+                  <select value={currency} onChange={(e) => setCurrency(e.target.value)} className="mt-1 w-full border rounded-xl p-2 text-sm">
+                    <option value="$">USD ($)</option>
+                    <option value="£">GBP (£)</option>
+                    <option value="€">EUR (€)</option>
+                    <option value="CA$">CAD (CA$)</option>
+                    <option value="A$">AUD (A$)</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="text-xs font-bold uppercase text-slate-600">Tax %</label>
+                  <input type="number" value={taxRate} onChange={(e) => setTaxRate(Number(e.target.value))} className="mt-1 w-full border rounded-xl p-2 text-sm" />
+                </div>
+              </div>
+            </div>
 
-export function createClient() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL || "https://supabase.co";
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "placeholder-anon-key";
-  return createBrowserClient(url, key);
+            <div className="space-y-2">
+              {items.map((it, idx) => (
+                <div key={idx} className="grid grid-cols-12 gap-1.5 items-center">
+                  <input value={it.description} onChange={(e) => { const n = [...items]; n[idx].description = e.target.value; setItems(n); }} className="col-span-6 border rounded-xl p-2 text-sm" />
+                  <input type="number" value={it.qty} onChange={(e) => { const n = [...items]; n[idx].qty = Number(e.target.value); setItems(n); }} className="col-span-2 border rounded-xl p-2 text-sm" />
+                  <input type="number" value={it.rate} onChange={(e) => { const n = [...items]; n[idx].rate = Number(e.target.value); setItems(n); }} className="col-span-3 border rounded-xl p-2 text-sm" />
+                  <button onClick={() => setItems(items.filter((_, i) => i !== idx))} className="col-span-1 text-slate-400 hover:text-red-500 flex justify-center"><Trash2 className="w-4 h-4" /></button>
+                </div>
+              ))}
+              <button onClick={() => setItems([...items, { description: "", qty: 1, rate: 0 }])} className="text-xs font-extrabold text-emerald-700"><Plus className="w-3.5 h-3.5 inline" /> Add Item</button>
+            </div>
+
+            <div className="pt-3 border-t flex flex-wrap gap-2">
+              <button onClick={downloadPDF} className="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-2.5 px-4 rounded-xl text-sm"><Download className="w-4 h-4 inline mr-1" /> Download PDF</button>
+              {isPro ? (
+                <button onClick={() => setEmailPreview(`Subject: ${docNum} from ${bizName}\n\nHi ${clientName},\nPlease find attached ${docNum} for ${currency}${total.toFixed(2)} due ${dueDate}.\n\nThanks,\n${bizName}`)} className="bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-xl"><Mail className="w-4 h-4 inline mr-1" /> Copy Email</button>
+              ) : (
+                <a href="/pricing" className="border border-slate-300 text-xs font-bold px-4 py-2.5 rounded-xl flex items-center gap-1"><Lock className="w-3.5 h-3.5" /> Remove Watermark</a>
+              )}
+            </div>
+            {emailPreview && <pre className="bg-slate-50 border p-3 rounded-xl text-xs whitespace-pre-wrap font-sans">{emailPreview}</pre>}
+          </div>
+
+          <div className="lg:col-span-5 bg-white border border-slate-200 rounded-2xl shadow-md overflow-hidden">
+            <div style={{ backgroundColor: brandColor }} className="h-2.5 w-full" />
+            <div className="p-6 space-y-4 text-sm">
+              <div className="flex justify-between">
+                <div>
+                  <div className="text-[10px] font-extrabold uppercase text-emerald-600">Live Preview</div>
+                  <div className="text-xl font-extrabold">{tab === "quote" ? "PROJECT QUOTE" : "INVOICE"}</div>
+                </div>
+                <div className="text-right text-xs text-slate-500">
+                  <div className="font-bold text-slate-900">{docNum}</div>
+                  <div>Due: {dueDate}</div>
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-3 text-xs border-y py-3">
+                <div><span className="text-slate-400 font-bold">FROM</span><div className="font-bold">{bizName}</div></div>
+                <div><span className="text-slate-400 font-bold">TO</span><div className="font-bold">{clientName}</div></div>
+              </div>
+              <div className="space-y-1.5 text-xs">
+                {items.map((it, i) => (
+                  <div key={i} className="flex justify-between">
+                    <span>{it.description || "Item"} × {it.qty}</span>
+                    <span className="font-bold">{currency}{(it.qty * it.rate).toFixed(2)}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="border-t pt-3 flex justify-between items-center">
+                <span className="text-xs font-extrabold text-slate-500">TOTAL</span>
+                <span style={{ color: brandColor }} className="text-2xl font-extrabold">{currency}{total.toFixed(2)}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <AdSlot isPro={isPro} variant="affiliate" />
+    </div>
+  );
 }
 
-export interface SeoPageConfig {
-  title: string;
-  metaDescription: string;
-  h1: string;
-  subtitle: string;
-  countryBadge: string;
-  defaultCurrency: string;
-  defaultTaxRate: number;
-  guideHeading: string;
-  introParagraph: string;
-  checklist: { label: string; detail: string }[];
-  faq: { q: string; a: string }[];
-}
+export function ReviewSection() {
+  const supabase = createClient();
+  const [reviews, setReviews] = useState<any[]>([]);
+  const [name, setName] = useState("");
+  const [role, setRole] = useState("Freelancer");
+  const [rating, setRating] = useState(5);
+  const [comment, setComment] = useState("");
+  const [done, setDone] = useState(false);
 
-export const SEO_PAGES: Record<string, SeoPageConfig> = {
-  "us-1099-invoice-generator": {
-    title: "Free US 1099 Contractor Invoice Generator (PDF) — LedgerMint",
-    metaDescription: "Create IRS-ready 1099 independent contractor PDF invoices in USD. Free instant download.",
-    h1: "Free US 1099 Contractor Invoice Generator",
-    subtitle: "Generate clean, audit-ready USD invoices for US clients in seconds with Net-15/Net-30 terms.",
-    countryBadge: "🇺🇸 United States • USD ($)",
-    defaultCurrency: "$",
-    defaultTaxRate: 0,
-    guideHeading: "How to Format a 1099 Independent Contractor Invoice",
-    introParagraph: "Independent contractors and single-member LLCs in the United States rely on itemized invoices for Schedule C bookkeeping and fast ACH payouts. Match your W-9 name and use sequential invoice numbers.",
-    checklist: [
-      { label: "Match Form W-9 Name", detail: "Use your legal name or registered LLC name so client accounts payable releases funds quickly." },
-      { label: "Sequential Invoice Numbers", detail: "Use clear tracking IDs like INV-2026-001 for clean tax records." },
-    ],
-    faq: [
-      { q: "Should I put my SSN on an invoice?", a: "No. Provide your SSN or EIN securely via IRS Form W-9 during onboarding, not on routine PDFs." },
-    ],
-  },
-  "uk-vat-invoice-maker": {
-    title: "Free UK VAT Invoice Generator (GBP £) — HMRC Ready | LedgerMint",
-    metaDescription: "Create HMRC-compliant UK VAT and sole trader PDF invoices in GBP (£) with 20% VAT calculation.",
-    h1: "Free UK VAT & Sole Trader Invoice Generator",
-    subtitle: "Build crisp GBP (£) invoices for UK companies and sole traders with 20% VAT presets.",
-    countryBadge: "🇬🇧 United Kingdom • GBP (£)",
-    defaultCurrency: "£",
-    defaultTaxRate: 20,
-    guideHeading: "HMRC Requirements for a Valid UK VAT Invoice",
-    introParagraph: "UK VAT-registered businesses must display their 9-digit GB VAT number, supply date, net subtotal, and VAT rate on every commercial invoice.",
-    checklist: [
-      { label: "20% Standard VAT Rate", detail: "Pre-set to 20% for standard UK services; set to 0% if operating as a non-VAT sole trader." },
-      { label: "Unique Sequential Number", detail: "HMRC requires continuous, non-repeating invoice numbers." },
-    ],
-    faq: [
-      { q: "Do sole traders need a company number?", a: "No, sole traders simply list their full name and UK business address." },
-    ],
-  },
-  "canada-gst-hst-invoice-generator": {
-    title: "Free Canadian GST/HST Invoice Generator (CAD) — LedgerMint",
-    metaDescription: "Generate CRA-compliant Canadian freelancer invoices in CAD with automatic GST/HST tax calculation.",
-    h1: "Free Canadian GST/HST Invoice Generator",
-    subtitle: "Create professional CAD invoices for Canadian businesses with customizable GST or HST rates.",
-    countryBadge: "🇨🇦 Canada • CAD (CA$)",
-    defaultCurrency: "CA$",
-    defaultTaxRate: 13,
-    guideHeading: "CRA Invoice Rules for Canadian Contractors",
-    introParagraph: "Canadian contractors registered for GST/HST should include their CRA Business Number (RT0001) and charge destination-based provincial tax rates.",
-    checklist: [
-      { label: "Provincial HST/GST Rate", detail: "Pre-loaded with 13% Ontario HST; adjust to 5% GST for Alberta/BC or 0% for US clients." },
-    ],
-    faq: [
-      { q: "Do I charge GST/HST to US clients?", a: "Generally no—exports of services to non-resident US clients are zero-rated (0%)." },
-    ],
-  },
-  "australia-abn-invoice-generator": {
-    title: "Free Australian ABN Tax Invoice Generator (AUD) — LedgerMint",
-    metaDescription: "Create ATO-compliant Australian ABN tax invoices in AUD with 10% GST calculation.",
-    h1: "Free Australian ABN & GST Tax Invoice Generator",
-    subtitle: "Generate clean AUD tax invoices for Australian sole traders and Pty Ltd businesses.",
-    countryBadge: "🇦🇺 Australia • AUD (A$)",
-    defaultCurrency: "A$",
-    defaultTaxRate: 10,
-    guideHeading: "ATO Tax Invoice Checklist",
-    introParagraph: "Display your 11-digit Australian Business Number (ABN) prominently to avoid 47% no-ABN withholding, and include 10% GST if registered.",
-    checklist: [
-      { label: "11-Digit ABN", detail: "Include your ABN and BSB/PayID details in the notes for fast domestic settlement." },
-    ],
-    faq: [
-      { q: "When is 10% GST required?", a: "Once your gross turnover hits $75,000 AUD per year." },
-    ],
-  },
-  "web-developer-quote-template": {
-    title: "Free Web Developer & Agency Project Quote Generator — LedgerMint",
-    metaDescription: "Create itemized software & web development project quotes and proposals in seconds.",
-    h1: "Free Web Developer & Agency Quote Generator",
-    subtitle: "Send transparent milestone-based project estimates that win Tier-1 clients.",
-    countryBadge: "💻 Global Tech & Agencies • Multi-Currency",
-    defaultCurrency: "$",
-    defaultTaxRate: 0,
-    guideHeading: "Structuring a High-Converting Project Quote",
-    introParagraph: "Break down design, frontend, API integration, and QA phases into clear line items with a 40%–50% upfront deposit schedule.",
-    checklist: [
-      { label: "Milestone Deliverables", detail: "Prevent scope creep by listing exact deliverables and revision limits." },
-    ],
-    faq: [
-      { q: "Quote vs. Invoice?", a: "Send a Quote before starting work to confirm scope, and an Invoice when milestones are due." },
-    ],
-  },
-};
+  const load = () => {
+    supabase.from("reviews").select("*").eq("is_approved", true).order("created_at", { ascending: false }).limit(6).then(({ data }) => { if (data) setReviews(data); });
+  };
+  useEffect(load, []);
+
+  return (
+    <section className="my-12 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-6">
+      <h2 className="text-xl font-extrabold text-slate-900">Verified User Reviews</h2>
+      {reviews.length > 0 && (
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {reviews.map((r) => (
+            <div key={r.id} className="bg-slate-50 border rounded-xl p-4 text-xs space-y-2">
+              <div className="flex gap-0.5">{Array.from({ length: r.rating }).map((_, i) => <Star key={i} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />)}</div>
+              <p className="text-slate-700">&ldquo;{r.comment}&rdquo;</p>
+              <div className="font-bold text-slate-900">{r.user_name} <span className="font-normal text-slate-500">• {r.role_title}</span></div>
+            </div>
+          ))}
+        </div>
+      )}
+      {done ? (
+        <div className="text-xs font-bold text-emerald-700 bg-emerald-50 p-3 rounded-xl">✓ Review published!</div>
+      ) : (
+        <form
+          onSubmit={async (e) => {
+            e.preventDefault();
+            const { error } = await supabase.from("reviews").insert({ user_name: name.trim(), role_title: role.trim(), rating, comment: comment.trim() });
+            if (!error) { setDone(true); load(); }
+          }}
+          className="grid grid-cols-1 sm:grid-cols-4 gap-2 pt-3 border-t"
+        >
+          <input required placeholder="Your Name" value={name} onChange={(e) => setName(e.target.value)} className="border rounded-xl px-3 py-2 text-xs" />
+          <input placeholder="Role (e.g. UK Designer)" value={role} onChange={(e) => setRole(e.target.value)} className="border rounded-xl px-3 py-2 text-xs" />
+          <select value={rating} onChange={(e) => setRating(Number(e.target.value))} className="border rounded-xl px-3 py-2 text-xs font-bold">
+            <option value={5}>⭐⭐⭐⭐⭐ (5/5)</option>
+            <option value={4}>⭐⭐⭐⭐ (4/5)</option>
+            <option value={3}>⭐⭐⭐ (3/5)</option>
+          </select>
+          <div className="flex gap-2">
+            <input required placeholder="Your feedback..." value={comment} onChange={(e) => setComment(e.target.value)} className="flex-1 border rounded-xl px-3 py-2 text-xs" />
+            <button type="submit" className="bg-slate-900 text-white text-xs font-bold px-4 py-2 rounded-xl">Post</button>
+          </div>
+        </form>
+      )}
+    </section>
+  );
+}
