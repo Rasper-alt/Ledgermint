@@ -42,7 +42,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </footer>
            <AiSupportWidget />
       </body>
-      </body>
     </html>
   );
 }
