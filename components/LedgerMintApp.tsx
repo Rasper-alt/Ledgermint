@@ -61,7 +61,7 @@ export function NavAuth() {
       </div>
     );
   }
-  if (sent) return <span className="text-xs font-bold text-emerald-700">✓ Check email for login link!</span>;
+ if (sent) return <span className="text-xs font-bold text-emerald-400">✓ Check email for login link!</span>;
 
   return showInput ? (
     <form
@@ -72,15 +72,28 @@ export function NavAuth() {
       }}
       className="flex items-center gap-1.5"
     >
-      <input type="email" required placeholder="Your email..." value={email} onChange={(e) => setEmail(e.target.value)} className="border rounded-lg px-2.5 py-1 text-xs w-36" />
-      <button type="submit" className="bg-slate-900 text-white text-xs font-bold px-2.5 py-1 rounded-lg">Send</button>
+      <input
+        type="email"
+        required
+        placeholder="Your email..."
+        value={email}
+        onChange={(e) => setEmail(e.target.value)}
+        className="border border-slate-600 bg-slate-900 text-white placeholder:text-slate-400 rounded-lg px-2.5 py-1 text-xs w-36 outline-none focus:border-emerald-400"
+      />
+      <button type="submit" className="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-2.5 py-1 rounded-lg">
+        Send
+      </button>
     </form>
   ) : (
-    <button onClick={() => setShowInput(true)} className="text-xs font-bold text-slate-700 hover:text-emerald-700">
+    <button
+      onClick={() => setShowInput(true)}
+      className="text-xs font-bold text-slate-200 hover:text-emerald-400 border border-slate-700 hover:border-emerald-400/60 bg-slate-900/70 px-3 py-1.5 rounded-xl transition"
+    >
       Member Login
     </button>
   );
-}
+
+
 
 export function AdSlot({ isPro = false, variant = "leaderboard" }: { isPro?: boolean; variant?: "leaderboard" | "affiliate" }) {
   useEffect(() => {
