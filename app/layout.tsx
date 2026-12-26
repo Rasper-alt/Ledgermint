@@ -28,9 +28,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
         </nav>
         <div className="flex-1">{children}</div>
-        <footer className="bg-white border-t border-slate-200 mt-20">
+ <footer className="bg-white border-t border-slate-200 mt-20 text-slate-600">
           <div className="max-w-6xl mx-auto px-4 py-10 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
-            <div className="flex items-center gap-3"><BrandLogo className="scale-90 origin-left" /><span>© {new Date().getFullYear()} LedgerMint.</span></div>
+            <div className="flex items-center gap-3"><BrandLogo darkText className="scale-90 origin-left" />
             <div className="flex flex-wrap gap-5 font-medium">
               <Link href="/pricing">Pricing</Link>
               <Link href="/terms">Terms</Link>
