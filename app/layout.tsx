@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { BrandLogo, NavAuth } from "@/components/LedgerMintApp";
 import "./globals.css";
-
+import { AiSupportWidget } from "@/components/AiSupportWidget";
 export const metadata: Metadata = {
   title: "LedgerMint — Free Freelance Invoice, Quote & 1099/VAT Tax Hub",
   description: "Create clean USD, GBP, EUR, CAD, and AUD PDF invoices and project quotes in seconds.",
@@ -40,6 +40,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </div>
           </div>
         </footer>
+           <AiSupportWidget />
+      </body>
       </body>
     </html>
   );
