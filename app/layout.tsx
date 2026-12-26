@@ -15,11 +15,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script async src="https://googlesyndication.com" crossOrigin="anonymous" />
       </head>
-       <body className="min-h-screen flex flex-col ledger-grid-bg text-slate-900 antialiased">
-        <nav className="bg-white/90 backdrop-blur border-b border-slate-200 sticky top-0 z-40">
+       <body className="min-h-screen flex flex-col ledger-grid-bg text-slate-100 antialiased">
+         <nav className="bg-slate-950/75 backdrop-blur-xl border-b border-emerald-500/20 sticky top-0 z-40 text-slate-100">
           <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
             <Link href="/"><BrandLogo /></Link>
-            <div className="flex items-center gap-4 text-sm font-semibold text-slate-700">
+            <div className="flex items-center gap-4 text-sm font-semibold text-slate-200">
               <Link href="/tools/us-1099-invoice-generator" className="hidden md:inline hover:text-emerald-700">Templates</Link>
               <Link href="/pricing" className="hover:text-emerald-700">Pricing</Link>
               <NavAuth />
