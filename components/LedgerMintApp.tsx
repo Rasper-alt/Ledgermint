@@ -16,7 +16,7 @@ const ACCENT_THEMES = [
   { name: "Crimson", hex: "#e11d48", ring: "bg-rose-600" },
 ];
 
-export function BrandLogo({ className = "" }: { className?: string }) {
+export function BrandLogo({ className = "", darkText = false }: { className?: string; darkText?: boolean }) {
   return (
     <div className={`inline-flex items-center gap-2.5 select-none ${className}`}>
       <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
@@ -24,12 +24,13 @@ export function BrandLogo({ className = "" }: { className?: string }) {
         <path d="M10 8.5C10 7.7 10.7 7 11.5 7H20.5C21.3 7 22 7.7 22 8.5V24.2L19.3 22.6L16 24.5L12.7 22.6L10 24.2V8.5Z" fill="white" />
         <path d="M13.3 15.2L15.1 17L18.9 13.2" stroke="#059669" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
-      <span className="text-xl font-extrabold tracking-tight text-slate-900">
-        Ledger<span className="text-emerald-600">Mint</span>
+      <span className={`text-xl font-extrabold tracking-tight ${darkText ? "text-slate-900" : "text-white"}`}>
+        Ledger<span className="text-emerald-400">Mint</span>
       </span>
     </div>
   );
 }
+
 
 export function NavAuth() {
   const supabase = createClient();
