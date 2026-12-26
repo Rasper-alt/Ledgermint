@@ -1,3 +1,12 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+.ledger-grid-bg {
+  background-color: #f8fafc;
+  background-image:
+    radial-gradient(at 50% 0%, rgba(16, 185, 129, 0.16) 0px, transparent 55%),
+    radial-gradient(at 85% 15%, rgba(20, 184, 166, 0.12) 0px, transparent 45%),
+    linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+}
