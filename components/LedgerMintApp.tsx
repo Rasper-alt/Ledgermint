@@ -5,8 +5,16 @@ import { jsPDF } from "jspdf";
 import { createClient } from "@/lib/core";
 import {
   FileText, Calculator, Sparkles, Download, Lock, Plus, Trash2,
-  Mail, CheckCircle2, Palette, Users, BookmarkPlus, Star,
+  Mail, CheckCircle2, Users, BookmarkPlus, Star, Wand2,
 } from "lucide-react";
+
+const ACCENT_THEMES = [
+  { name: "Emerald", hex: "#059669", ring: "bg-emerald-600" },
+  { name: "Ocean", hex: "#2563eb", ring: "bg-blue-600" },
+  { name: "Indigo", hex: "#4f46e5", ring: "bg-indigo-600" },
+  { name: "Slate", hex: "#0f172a", ring: "bg-slate-900" },
+  { name: "Crimson", hex: "#e11d48", ring: "bg-rose-600" },
+];
 
 export function BrandLogo({ className = "" }: { className?: string }) {
   return (
@@ -83,13 +91,13 @@ export function AdSlot({ isPro = false, variant = "leaderboard" }: { isPro?: boo
 
   if (variant === "affiliate") {
     return (
-      <div className="my-6 bg-slate-900 text-white rounded-2xl p-5 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div className="my-6 bg-gradient-to-r from-slate-900 via-slate-800 to-emerald-950 text-white rounded-2xl p-5 shadow-md flex flex-col sm:flex-row items-center justify-between gap-4">
         <div>
           <span className="text-[10px] font-bold uppercase bg-emerald-500/20 text-emerald-300 px-2.5 py-0.5 rounded-full">Partner Offer</span>
           <h4 className="font-bold text-sm mt-1">Receive International Client Payments with Real Exchange Rates</h4>
           <p className="text-xs text-slate-300">Get USD, GBP, EUR, CAD &amp; AUD bank details with Wise Business.</p>
         </div>
-        <a href="https://wise.com" target="_blank" rel="noopener noreferrer sponsored" className="shrink-0 bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold px-4 py-2.5 rounded-xl">
+        <a href="https://wise.com" target="_blank" rel="noopener noreferrer sponsored" className="shrink-0 bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-extrabold px-4 py-2.5 rounded-xl transition">
           Open Free Account →
         </a>
       </div>
@@ -97,7 +105,7 @@ export function AdSlot({ isPro = false, variant = "leaderboard" }: { isPro?: boo
   }
 
   return (
-    <div className="my-5 rounded-2xl border border-slate-200 bg-white p-2.5 text-center">
+    <div className="my-5 rounded-2xl border border-slate-200/80 bg-white/80 p-2.5 text-center shadow-sm">
       <div className="text-[10px] uppercase tracking-widest text-slate-400 mb-1">Sponsored</div>
       <ins className="adsbygoogle block" style={{ display: "block" }} data-ad-client="ca-pub-0000000000000000" data-ad-slot="1234567890" data-ad-format="auto" data-full-width-responsive="true" />
     </div>
@@ -117,6 +125,7 @@ export function LedgerMintWorkspace({ defaultCurrency = "$", defaultTaxRate = 0 
   const [isPro, setIsPro] = useState(false);
   const [clients, setClients] = useState<{ id: string; name: string; email: string | null; default_currency: string }[]>([]);
   const [tab, setTab] = useState<"invoice" | "quote" | "tax">("invoice");
+  const [downloadedTip, setDownloadedTip] = useState(false);
 
   const [bizName, setBizName] = useState("Northstar Studio");
   const [bizEmail, setBizEmail] = useState("billing@northstar.co");
@@ -151,6 +160,21 @@ export function LedgerMintWorkspace({ defaultCurrency = "$", defaultTaxRate = 0 
       }
     });
   }, []);
+
+  const fillSampleInvoice = () => {
+    setTab("invoice");
+    setBizName("PixelCraft Digital LLC");
+    setBizEmail("hello@pixelcraft.studio");
+    setClientName("Horizon Ventures Ltd.");
+    setClientEmail("finance@horizonventures.io");
+    setDocNum(`INV-2026-${Math.floor(100 + Math.random() * 900)}`);
+    setItems([
+      { description: "Next.js SaaS Landing Page & UI Kit", qty: 1, rate: 2400 },
+      { description: "Stripe & Webhook API Integration", qty: 6, rate: 110 },
+      { description: "Technical SEO & Performance Audit", qty: 1, rate: 450 },
+    ]);
+    setNotes("Payment due within 14 days via ACH, Wire, or Wise Business transfer.");
+  };
 
   const subtotal = items.reduce((s, i) => s + i.qty * i.rate, 0);
   const taxAmt = (subtotal * taxRate) / 100;
@@ -209,6 +233,7 @@ export function LedgerMintWorkspace({ defaultCurrency = "$", defaultTaxRate = 0 
     if (!isPro) {
       doc.setFontSize(8.5);
       doc.text("Created free with LedgerMint — Upgrade to Pro to remove watermark", 14, 286);
+      setDownloadedTip(true);
     }
     doc.save(`${docNum}.pdf`);
   };
@@ -217,10 +242,11 @@ export function LedgerMintWorkspace({ defaultCurrency = "$", defaultTaxRate = 0 
   const estTax = country === "US" ? net * 0.9235 * 0.153 + Math.max(0, net - 14600) * 0.18 : Math.max(0, net - 12570) * 0.26;
 
   return (
-    <div className="space-y-6">
+    <div className="rounded-3xl bg-gradient-to-b from-emerald-50/80 via-slate-50 to-slate-100/80 p-4 sm:p-6 border border-slate-200/80 shadow-inner space-y-6">
       <AdSlot isPro={isPro} variant="leaderboard" />
 
-      <div className="flex flex-wrap items-center justify-between gap-2 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm">
+      {/* Top Interactive Mode & Quick Action Bar */}
+      <div className="flex flex-wrap items-center justify-between gap-3 bg-white/95 backdrop-blur p-2.5 rounded-2xl border border-slate-200/90 shadow-sm">
         <div className="flex flex-wrap gap-1.5">
           {[
             { id: "invoice", label: "Invoice", Icon: FileText },
@@ -230,57 +256,79 @@ export function LedgerMintWorkspace({ defaultCurrency = "$", defaultTaxRate = 0 
             <button
               key={id}
               onClick={() => setTab(id as any)}
-              className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-bold ${tab === id ? "bg-slate-900 text-white" : "text-slate-600 hover:bg-slate-100"}`}
+              className={`flex items-center gap-1.5 px-4 py-2 rounded-xl text-sm font-bold transition ${tab === id ? "bg-slate-900 text-white shadow-sm" : "text-slate-600 hover:bg-slate-100"}`}
             >
               <Icon className="w-4 h-4 text-emerald-400" /> {label}
             </button>
           ))}
         </div>
-        {isPro ? (
-          <span className="inline-flex items-center gap-1 bg-emerald-100 text-emerald-900 text-xs font-extrabold px-3 py-1 rounded-full">
-            <CheckCircle2 className="w-3.5 h-3.5" /> PRO ACTIVE
-          </span>
-        ) : (
-          <a href="/pricing" className="text-xs font-extrabold text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-xl">
-            14-Day Free Trial →
-          </a>
-        )}
+
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={fillSampleInvoice}
+            className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200/80 px-3 py-1.5 rounded-xl transition"
+          >
+            <Wand2 className="w-3.5 h-3.5 text-emerald-600" /> Fill Sample
+          </button>
+
+          {isPro ? (
+            <span className="inline-flex items-center gap-1 bg-emerald-100 text-emerald-900 text-xs font-extrabold px-3 py-1.5 rounded-xl">
+              <CheckCircle2 className="w-3.5 h-3.5" /> PRO ACTIVE
+            </span>
+          ) : (
+            <a href="/pricing" className="text-xs font-extrabold text-white bg-emerald-600 hover:bg-emerald-500 px-3.5 py-1.5 rounded-xl shadow-sm transition">
+              14-Day Free Trial →
+            </a>
+          )}
+        </div>
       </div>
 
       {tab === "tax" ? (
-        <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="bg-white border border-slate-200 rounded-2xl p-6 shadow-md grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="space-y-4">
             <div className="flex gap-2">
-              <button onClick={() => setCountry("US")} className={`px-3 py-1.5 text-xs font-bold rounded-lg border ${country === "US" ? "bg-slate-900 text-white" : ""}`}>🇺🇸 US 1099</button>
-              <button onClick={() => setCountry("UK")} className={`px-3 py-1.5 text-xs font-bold rounded-lg border ${country === "UK" ? "bg-slate-900 text-white" : ""}`}>🇬🇧 UK Sole Trader</button>
+              <button onClick={() => setCountry("US")} className={`px-3 py-1.5 text-xs font-bold rounded-lg border transition ${country === "US" ? "bg-slate-900 text-white" : "hover:bg-slate-50"}`}>🇺🇸 US 1099</button>
+              <button onClick={() => setCountry("UK")} className={`px-3 py-1.5 text-xs font-bold rounded-lg border transition ${country === "UK" ? "bg-slate-900 text-white" : "hover:bg-slate-50"}`}>🇬🇧 UK Sole Trader</button>
             </div>
             <div>
               <label className="text-xs font-bold uppercase text-slate-600">Annual Gross Income</label>
-              <input type="number" value={income} onChange={(e) => setIncome(Number(e.target.value))} className="mt-1 w-full border rounded-xl p-2.5 font-bold" />
+              <input type="number" value={income} onChange={(e) => setIncome(Number(e.target.value))} className="mt-1 w-full border rounded-xl p-2.5 font-bold focus:ring-2 focus:ring-emerald-500 outline-none" />
             </div>
             <div>
               <label className="text-xs font-bold uppercase text-slate-600">Business Expenses</label>
-              <input type="number" value={expenses} onChange={(e) => setExpenses(Number(e.target.value))} className="mt-1 w-full border rounded-xl p-2.5 font-bold" />
+              <input type="number" value={expenses} onChange={(e) => setExpenses(Number(e.target.value))} className="mt-1 w-full border rounded-xl p-2.5 font-bold focus:ring-2 focus:ring-emerald-500 outline-none" />
             </div>
           </div>
-          <div className="bg-slate-900 text-white rounded-2xl p-6 flex flex-col justify-between">
+          <div className="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-2xl p-6 flex flex-col justify-between shadow-lg">
             <div>
               <div className="text-xs font-bold uppercase text-emerald-400">Estimated Annual Tax Reserve</div>
               <div className="text-4xl font-extrabold mt-2">{country === "US" ? "$" : "£"}{Math.round(estTax).toLocaleString()}</div>
               <p className="text-xs text-slate-300 mt-2">Set aside ~{income > 0 ? Math.round((estTax / income) * 100) : 0}% of each invoice.</p>
             </div>
-            <button onClick={() => setTab("invoice")} className="mt-4 bg-emerald-500 text-slate-950 font-extrabold py-2.5 rounded-xl text-sm">Create Invoice →</button>
+            <button onClick={() => setTab("invoice")} className="mt-4 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold py-2.5 rounded-xl text-sm transition">Create Invoice →</button>
           </div>
         </div>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-5 shadow-sm space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b">
+          <div className="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-5 shadow-md space-y-4">
+            {/* Interactive Theme Swatches & Pro Controls */}
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2">
-                <Palette className="w-4 h-4 text-slate-500" />
-                <input type="color" value={brandColor} disabled={!isPro} onChange={(e) => setBrandColor(e.target.value)} className="w-6 h-6 rounded" />
-                {!isPro && <span className="text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded"><Lock className="w-3 h-3 inline" /> Pro</span>}
+                <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Theme:</span>
+                <div className="flex items-center gap-1.5">
+                  {ACCENT_THEMES.map((t) => (
+                    <button
+                      key={t.name}
+                      type="button"
+                      title={t.name}
+                      onClick={() => setBrandColor(t.hex)}
+                      className={`w-5 h-5 rounded-full transition-transform ${t.ring} ${brandColor === t.hex ? "scale-110 ring-2 ring-slate-900 ring-offset-1" : "opacity-75 hover:opacity-100"}`}
+                    />
+                  ))}
+                </div>
               </div>
+
               {isPro ? (
                 <div className="flex items-center gap-2">
                   {clients.length > 0 && (
@@ -302,7 +350,7 @@ export function LedgerMintWorkspace({ defaultCurrency = "$", defaultTaxRate = 0 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="text-xs font-bold uppercase text-slate-600">Your Business</label>
-                <input value={bizName} onChange={(e) => setBizName(e.target.value)} className="mt-1 w-full border rounded-xl p-2 text-sm" />
+                <input value={bizName} onChange={(e) => setBizName(e.target.value)} className="mt-1 w-full border rounded-xl p-2 text-sm focus:border-emerald-500 outline-none" />
               </div>
               <div>
                 <div className="flex justify-between">
@@ -311,11 +359,11 @@ export function LedgerMintWorkspace({ defaultCurrency = "$", defaultTaxRate = 0 
                     <button type="button" onClick={async () => { const { data } = await supabase.from("clients").insert({ user_id: userId, name: clientName, email: clientEmail, default_currency: currency }).select().single(); if (data) setClients([data, ...clients]); }} className="text-[11px] font-bold text-emerald-700"><BookmarkPlus className="w-3 h-3 inline" /> Save</button>
                   )}
                 </div>
-                <input value={clientName} onChange={(e) => setClientName(e.target.value)} className="mt-1 w-full border rounded-xl p-2 text-sm" />
+                <input value={clientName} onChange={(e) => setClientName(e.target.value)} className="mt-1 w-full border rounded-xl p-2 text-sm focus:border-emerald-500 outline-none" />
               </div>
               <div>
                 <label className="text-xs font-bold uppercase text-slate-600">Document #</label>
-                <input value={docNum} onChange={(e) => setDocNum(e.target.value)} className="mt-1 w-full border rounded-xl p-2 text-sm" />
+                <input value={docNum} onChange={(e) => setDocNum(e.target.value)} className="mt-1 w-full border rounded-xl p-2 text-sm focus:border-emerald-500 outline-none" />
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <div>
@@ -344,48 +392,64 @@ export function LedgerMintWorkspace({ defaultCurrency = "$", defaultTaxRate = 0 
                   <button onClick={() => setItems(items.filter((_, i) => i !== idx))} className="col-span-1 text-slate-400 hover:text-red-500 flex justify-center"><Trash2 className="w-4 h-4" /></button>
                 </div>
               ))}
-              <button onClick={() => setItems([...items, { description: "", qty: 1, rate: 0 }])} className="text-xs font-extrabold text-emerald-700"><Plus className="w-3.5 h-3.5 inline" /> Add Item</button>
+              <button onClick={() => setItems([...items, { description: "", qty: 1, rate: 0 }])} className="text-xs font-extrabold text-emerald-700 hover:text-emerald-600"><Plus className="w-3.5 h-3.5 inline" /> Add Item</button>
             </div>
 
             <div className="pt-3 border-t flex flex-wrap gap-2">
-              <button onClick={downloadPDF} className="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold py-2.5 px-4 rounded-xl text-sm"><Download className="w-4 h-4 inline mr-1" /> Download PDF</button>
+              <button onClick={downloadPDF} style={{ backgroundColor: brandColor }} className="flex-1 hover:opacity-95 text-white font-extrabold py-2.5 px-4 rounded-xl text-sm shadow-sm transition">
+                <Download className="w-4 h-4 inline mr-1" /> Download PDF
+              </button>
               {isPro ? (
                 <button onClick={() => setEmailPreview(`Subject: ${docNum} from ${bizName}\n\nHi ${clientName},\nPlease find attached ${docNum} for ${currency}${total.toFixed(2)} due ${dueDate}.\n\nThanks,\n${bizName}`)} className="bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-xl"><Mail className="w-4 h-4 inline mr-1" /> Copy Email</button>
               ) : (
-                <a href="/pricing" className="border border-slate-300 text-xs font-bold px-4 py-2.5 rounded-xl flex items-center gap-1"><Lock className="w-3.5 h-3.5" /> Remove Watermark</a>
+                <a href="/pricing" className="border border-slate-300 hover:bg-slate-50 text-xs font-bold px-4 py-2.5 rounded-xl flex items-center gap-1"><Lock className="w-3.5 h-3.5" /> Remove Watermark</a>
               )}
             </div>
+
+            {downloadedTip && !isPro && (
+              <div className="rounded-xl border border-emerald-200 bg-emerald-50/90 p-3.5 text-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                <div>
+                  <p className="font-bold text-emerald-950">💸 PDF Downloaded! Getting paid by an overseas client?</p>
+                  <p className="text-slate-600 mt-0.5">Receive USD, GBP, EUR, CAD &amp; AUD with local bank details and low FX fees.</p>
+                </div>
+                <a href="https://wise.com" target="_blank" rel="noopener noreferrer sponsored" className="shrink-0 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3 py-2 rounded-lg">
+                  Get Wise Business →
+                </a>
+              </div>
+            )}
+
             {emailPreview && <pre className="bg-slate-50 border p-3 rounded-xl text-xs whitespace-pre-wrap font-sans">{emailPreview}</pre>}
           </div>
 
-          <div className="lg:col-span-5 bg-white border border-slate-200 rounded-2xl shadow-md overflow-hidden">
-            <div style={{ backgroundColor: brandColor }} className="h-2.5 w-full" />
+          {/* Live Document Preview */}
+          <div className="lg:col-span-5 bg-white border border-slate-200 rounded-2xl shadow-lg overflow-hidden">
+            <div style={{ backgroundColor: brandColor }} className="h-3 w-full transition-colors" />
             <div className="p-6 space-y-4 text-sm">
               <div className="flex justify-between">
                 <div>
-                  <div className="text-[10px] font-extrabold uppercase text-emerald-600">Live Preview</div>
-                  <div className="text-xl font-extrabold">{tab === "quote" ? "PROJECT QUOTE" : "INVOICE"}</div>
+                  <div style={{ color: brandColor }} className="text-[10px] font-extrabold uppercase tracking-wider">Live Preview</div>
+                  <div className="text-xl font-extrabold text-slate-900">{tab === "quote" ? "PROJECT QUOTE" : "INVOICE"}</div>
                 </div>
                 <div className="text-right text-xs text-slate-500">
                   <div className="font-bold text-slate-900">{docNum}</div>
                   <div>Due: {dueDate}</div>
                 </div>
               </div>
-              <div className="grid grid-cols-2 gap-3 text-xs border-y py-3">
-                <div><span className="text-slate-400 font-bold">FROM</span><div className="font-bold">{bizName}</div></div>
-                <div><span className="text-slate-400 font-bold">TO</span><div className="font-bold">{clientName}</div></div>
+              <div className="grid grid-cols-2 gap-3 text-xs border-y border-slate-100 py-3">
+                <div><span className="text-slate-400 font-bold">FROM</span><div className="font-bold text-slate-800">{bizName}</div></div>
+                <div><span className="text-slate-400 font-bold">TO</span><div className="font-bold text-slate-800">{clientName}</div></div>
               </div>
               <div className="space-y-1.5 text-xs">
                 {items.map((it, i) => (
-                  <div key={i} className="flex justify-between">
-                    <span>{it.description || "Item"} × {it.qty}</span>
-                    <span className="font-bold">{currency}{(it.qty * it.rate).toFixed(2)}</span>
+                  <div key={i} className="flex justify-between py-0.5">
+                    <span className="text-slate-700">{it.description || "Item"} × {it.qty}</span>
+                    <span className="font-bold text-slate-900">{currency}{(it.qty * it.rate).toFixed(2)}</span>
                   </div>
                 ))}
               </div>
-              <div className="border-t pt-3 flex justify-between items-center">
-                <span className="text-xs font-extrabold text-slate-500">TOTAL</span>
-                <span style={{ color: brandColor }} className="text-2xl font-extrabold">{currency}{total.toFixed(2)}</span>
+              <div className="border-t border-slate-100 pt-3 flex justify-between items-center bg-slate-50/70 -mx-6 -mb-6 px-6 py-4">
+                <span className="text-xs font-extrabold text-slate-500">TOTAL DUE</span>
+                <span style={{ color: brandColor }} className="text-2xl font-extrabold transition-colors">{currency}{total.toFixed(2)}</span>
               </div>
             </div>
           </div>
@@ -412,12 +476,12 @@ export function ReviewSection() {
   useEffect(load, []);
 
   return (
-    <section className="my-12 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-6">
+    <section className="my-12 bg-white border border-slate-200 rounded-2xl p-6 shadow-md space-y-6">
       <h2 className="text-xl font-extrabold text-slate-900">Verified User Reviews</h2>
       {reviews.length > 0 && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {reviews.map((r) => (
-            <div key={r.id} className="bg-slate-50 border rounded-xl p-4 text-xs space-y-2">
+            <div key={r.id} className="bg-slate-50 border border-slate-200/80 rounded-xl p-4 text-xs space-y-2">
               <div className="flex gap-0.5">{Array.from({ length: r.rating }).map((_, i) => <Star key={i} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />)}</div>
               <p className="text-slate-700">&ldquo;{r.comment}&rdquo;</p>
               <div className="font-bold text-slate-900">{r.user_name} <span className="font-normal text-slate-500">• {r.role_title}</span></div>
