@@ -3,23 +3,17 @@
 @tailwind utilities;
 
 @keyframes auroraShift {
-  0% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-  100% {
-    background-position: 0% 50%;
-  }
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
 .ledger-grid-bg {
   background-color: #090d16;
   background-image:
-    radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.35) 0%, transparent 42%),
-    radial-gradient(circle at 85% 20%, rgba(6, 182, 212, 0.28) 0%, transparent 45%),
-    radial-gradient(circle at 50% 85%, rgba(99, 102, 241, 0.22) 0%, transparent 50%),
+    radial-gradient(circle at 15% 15%, rgba(16, 185, 129, 0.38) 0%, transparent 45%),
+    radial-gradient(circle at 85% 20%, rgba(6, 182, 212, 0.30) 0%, transparent 45%),
+    radial-gradient(circle at 50% 85%, rgba(99, 102, 241, 0.25) 0%, transparent 50%),
     linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
   background-size: 140% 140%, 140% 140%, 140% 140%, 36px 36px, 36px 36px;
