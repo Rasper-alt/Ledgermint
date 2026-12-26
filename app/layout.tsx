@@ -15,7 +15,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script async src="https://googlesyndication.com" crossOrigin="anonymous" />
       </head>
-      <body className="min-h-screen flex flex-col bg-slate-50 text-slate-900 antialiased">
+       <body className="min-h-screen flex flex-col ledger-grid-bg text-slate-900 antialiased">
         <nav className="bg-white/90 backdrop-blur border-b border-slate-200 sticky top-0 z-40">
           <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
             <Link href="/"><BrandLogo /></Link>
