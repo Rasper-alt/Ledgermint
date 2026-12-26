@@ -1,4 +1,3 @@
-
 "use client";
 import React, { useState, useEffect } from "react";
 import { jsPDF } from "jspdf";
@@ -31,7 +30,6 @@ export function BrandLogo({ className = "", darkText = false }: { className?: st
   );
 }
 
-
 export function NavAuth() {
   const supabase = createClient();
   const [email, setEmail] = useState("");
@@ -53,15 +51,15 @@ export function NavAuth() {
   if (userEmail) {
     return (
       <div className="flex items-center gap-2.5 text-xs">
-        {isPro && <span className="bg-emerald-100 text-emerald-800 font-extrabold px-2.5 py-0.5 rounded-full">PRO</span>}
-        <span className="hidden sm:inline text-slate-600">{userEmail}</span>
-        <button onClick={async () => { await supabase.auth.signOut(); window.location.reload(); }} className="text-slate-400 hover:text-slate-800 underline">
+        {isPro && <span className="bg-emerald-500/20 text-emerald-300 font-extrabold px-2.5 py-0.5 rounded-full">PRO</span>}
+        <span className="hidden sm:inline text-slate-200">{userEmail}</span>
+        <button onClick={async () => { await supabase.auth.signOut(); window.location.reload(); }} className="text-slate-300 hover:text-white underline">
           Sign out
         </button>
       </div>
     );
   }
- if (sent) return <span className="text-xs font-bold text-emerald-400">✓ Check email for login link!</span>;
+  if (sent) return <span className="text-xs font-bold text-emerald-400">✓ Check email for login link!</span>;
 
   return showInput ? (
     <form
@@ -92,8 +90,7 @@ export function NavAuth() {
       Member Login
     </button>
   );
-
-
+}
 
 export function AdSlot({ isPro = false, variant = "leaderboard" }: { isPro?: boolean; variant?: "leaderboard" | "affiliate" }) {
   useEffect(() => {
@@ -259,7 +256,6 @@ export function LedgerMintWorkspace({ defaultCurrency = "$", defaultTaxRate = 0 
     <div className="rounded-3xl bg-gradient-to-b from-emerald-50/80 via-slate-50 to-slate-100/80 p-4 sm:p-6 border border-slate-200/80 shadow-inner space-y-6">
       <AdSlot isPro={isPro} variant="leaderboard" />
 
-      {/* Top Interactive Mode & Quick Action Bar */}
       <div className="flex flex-wrap items-center justify-between gap-3 bg-white/95 backdrop-blur p-2.5 rounded-2xl border border-slate-200/90 shadow-sm">
         <div className="flex flex-wrap gap-1.5">
           {[
@@ -326,7 +322,6 @@ export function LedgerMintWorkspace({ defaultCurrency = "$", defaultTaxRate = 0 
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           <div className="lg:col-span-7 bg-white border border-slate-200 rounded-2xl p-5 shadow-md space-y-4">
-            {/* Interactive Theme Swatches & Pro Controls */}
             <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
               <div className="flex items-center gap-2">
                 <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Theme:</span>
@@ -435,7 +430,6 @@ export function LedgerMintWorkspace({ defaultCurrency = "$", defaultTaxRate = 0 
             {emailPreview && <pre className="bg-slate-50 border p-3 rounded-xl text-xs whitespace-pre-wrap font-sans">{emailPreview}</pre>}
           </div>
 
-          {/* Live Document Preview */}
           <div className="lg:col-span-5 bg-white border border-slate-200 rounded-2xl shadow-lg overflow-hidden">
             <div style={{ backgroundColor: brandColor }} className="h-3 w-full transition-colors" />
             <div className="p-6 space-y-4 text-sm">
