@@ -45,6 +45,45 @@ export default function HomePage() {
       <div className="text-slate-900">
         <ReviewSection />
       </div>
+      
+      <section className="my-12 bg-white/95 backdrop-blur border border-slate-200 rounded-2xl p-6 sm:p-10 shadow-md space-y-6 text-slate-800">
+        <div className="border-b border-slate-200 pb-4">
+          <span className="text-xs font-extrabold uppercase tracking-wider text-emerald-700">Freelancer &amp; Contractor Guide</span>
+          <h2 className="text-2xl font-extrabold text-slate-900 mt-1">Invoicing, Project Quotes &amp; Tax Compliance FAQ</h2>
+          <p className="text-sm text-slate-600 mt-1">Essential billing practices for independent contractors and agencies in the US, UK, Canada, and Australia.</p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm leading-relaxed">
+          <div className="space-y-2">
+            <h3 className="font-bold text-slate-900 text-base">What must be included on a valid freelance invoice?</h3>
+            <p className="text-slate-600">
+              Every professional invoice should include your business name and contact details, your client&apos;s legal name, a unique sequential invoice number (such as INV-2026-001), issue and payment due dates, itemized service descriptions with quantities and rates, applicable tax percentages (VAT, GST, or sales tax), and the final total due.
+            </p>
+          </div>
+
+          <div className="space-y-2">
+            <h3 className="font-bold text-slate-900 text-base">How much should US 1099 contractors set aside for taxes?</h3>
+            <p className="text-slate-600">
+              Self-employed freelancers in the United States pay a 15.3% self-employment tax (Social Security and Medicare) on 92.35% of net earnings plus federal and state income tax. Most 1099 contractors set aside 25% to 30% of each paid invoice for quarterly IRS estimated payments.
+            </p>
+          </div>
+
+          <div className="space-y-2">
+            <h3 className="font-bold text-slate-900 text-base">When do UK, Canadian, or Australian freelancers charge VAT or GST?</h3>
+            <p className="text-slate-600">
+              In the UK, VAT registration is mandatory once taxable turnover exceeds £90,000 (standard rate 20%). In Canada, GST/HST registration is required above CA$30,000 over four consecutive quarters, while Australian freelancers must register for GST once annual turnover reaches A$75,000 (10% GST).
+            </p>
+          </div>
+
+          <div className="space-y-2">
+            <h3 className="font-bold text-slate-900 text-base">How can freelancers avoid high international wire fees?</h3>
+            <p className="text-slate-600">
+              Traditional banks often mark up currency exchange rates by 3% to 5% on cross-border invoices. Using multi-currency business accounts lets you share local USD, GBP, EUR, CAD, or AUD bank details directly on your invoice so overseas clients pay via local transfer with minimal conversion fees.
+            </p>
+          </div>
+        </div>
+      </section>
+
     </main>
   );
 }
