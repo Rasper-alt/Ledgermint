@@ -52,7 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <Link href="/terms" className="hover:text-slate-900">Terms</Link>
               <Link href="/privacy" className="hover:text-slate-900">Privacy</Link>
               <Link href="/refund" className="hover:text-slate-900">Refunds</Link>
-              <a href="mailto:sunarprashant543@gmail.com" className="hover:text-slate-900">Support</a>
+              <Link href="/support" className="hover:text-slate-900">Support</Link>
             </div>
           </div>
         </footer>
