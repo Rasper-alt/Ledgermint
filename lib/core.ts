@@ -108,4 +108,95 @@ export const SEO_PAGES: Record<string, SeoPageConfig> = {
       { q: "Quote vs. Invoice?", a: "Send a Quote before starting work to confirm scope, and an Invoice when milestones are due." },
     ],
   },
+   "eu-reverse-charge-vat-invoice": {
+    title: "Free EU Reverse Charge VAT Invoice Generator (EUR €) – LedgerMint",
+    metaDescription: "Create compliant European Union B2B reverse-charge VAT PDF invoices in EUR (€) for Germany, Netherlands, Ireland, and France in seconds.",
+    h1: "Free EU Reverse Charge VAT Invoice Generator",
+    subtitle: "Generate compliant cross-border European B2B invoices in EUR (€) with 0% reverse-charge VAT notes.",
+    countryBadge: "🇪🇺 European Union • EUR (€)",
+    defaultCurrency: "€",
+    defaultTaxRate: 0,
+    guideHeading: "EU Intra-Community Reverse Charge VAT Rules",
+    introParagraph: "When billing VAT-registered business clients in another EU member state, freelancers set VAT to 0% and include both VAT identification numbers plus a reverse-charge notice.",
+    checklist: [
+      { label: "Both EU VAT Numbers", detail: "Display both your supplier VAT ID and your client's verified VIES VAT number." },
+      { label: "Reverse Charge Notice", detail: "Include 'Reverse charge – Article 196 Council Directive 2006/112/EC' in the notes." }
+    ],
+    faq: [
+      { q: "When do I charge 0% reverse-charge VAT in the EU?", a: "Whenever you supply B2B services from one EU country to a VAT-registered business in another EU member state." }
+    ]
+  },
+  "international-usd-freelancer-invoice": {
+    title: "Free International USD Freelancer Invoice Generator – LedgerMint",
+    metaDescription: "Create professional USD ($) invoices for US & global clients with SWIFT/IBAN or local US routing details. Ideal for remote contractors worldwide.",
+    h1: "Free International USD Freelancer Invoice Generator",
+    subtitle: "Bill US and international clients in USD ($) with clear cross-border wire and local receiving details.",
+    countryBadge: "🌍 Global Remote • USD ($)",
+    defaultCurrency: "$",
+    defaultTaxRate: 0,
+    guideHeading: "How to Get Paid Faster by US & Global Clients",
+    introParagraph: "Remote contractors billing US or international companies in USD should include clear payment terms, zero-ambiguity currency labels, and local USD routing details to avoid costly SWIFT intermediary deductions.",
+    checklist: [
+      { label: "Specify Currency as USD ($)", detail: "Explicitly mark amounts in United States Dollars (USD) to prevent currency conversion disputes." },
+      { label: "Local USD Receiving Details", detail: "Add ACH routing/account details or IBAN/SWIFT details in the payment notes for fast settlement." }
+    ],
+    faq: [
+      { q: "Do non-US freelancers charge US sales tax?", a: "Generally no—foreign independent contractors performing services outside the United States typically invoice at 0% tax and submit Form W-8BEN to their US client." }
+    ]
+  },
+  "consulting-retainer-invoice-template": {
+    title: "Free Consulting & Monthly Retainer Invoice Generator – LedgerMint",
+    metaDescription: "Generate polished monthly retainer and advisory PDF invoices in USD, GBP, EUR, CAD, or AUD with custom brand colors and zero signup.",
+    h1: "Free Consulting & Retainer Invoice Generator",
+    subtitle: "Create executive-ready monthly retainer and advisory invoices in seconds with custom brand colors.",
+    countryBadge: "💼 Consultants & Advisors • Multi-Currency",
+    defaultCurrency: "$",
+    defaultTaxRate: 0,
+    guideHeading: "Best Practices for Monthly Retainer Invoicing",
+    introParagraph: "Independent consultants and fractional executives get paid fastest when retainer invoices clearly state the billing period, included advisory hours or deliverables, and Net-7 or Due-on-Receipt terms.",
+    checklist: [
+      { label: "Clear Billing Period", detail: "State the exact service month (e.g., 'Monthly Strategy Retainer – January 2027') on the top line item." },
+      { label: "Out-of-Scope Add-Ons", detail: "Separate any additional workshop days or rush deliverables onto distinct line items." }
+    ],
+    faq: [
+      { q: "Should consulting retainers be billed upfront or in arrears?", a: "Most independent consultants bill monthly retainers upfront on the 1st of each month with Net-7 payment terms." }
+    ]
+  },
+  "video-editor-creator-invoice": {
+    title: "Free Video Editor & Content Creator Invoice Generator – LedgerMint",
+    metaDescription: "Create clean PDF invoices for YouTube video editing, thumbnail design, UGC, and sponsorship deals in USD, GBP, EUR, CAD, or AUD.",
+    h1: "Free Video Editor & Creator Invoice Generator",
+    subtitle: "Bill YouTube channels, agencies, and brand sponsors in seconds with itemized edit & revision rates.",
+    countryBadge: "🎬 Creators & Editors • Multi-Currency",
+    defaultCurrency: "$",
+    defaultTaxRate: 0,
+    guideHeading: "How Freelance Editors & Creators Structure Invoices",
+    introParagraph: "Video editors, motion designers, and UGC creators avoid payment delays by breaking down per-video rates, short-form packages, and extra revision rounds clearly before sending final exports.",
+    checklist: [
+      { label: "Itemize Long-Form vs. Shorts", detail: "List long-form edits, Reels/TikToks, and thumbnail packages separately for instant client approval." },
+      { label: "Usage & Licensing Terms", detail: "Note paid ad usage rights or raw project file delivery terms directly in the invoice notes." }
+    ],
+    faq: [
+      { q: "How should I bill brand sponsorships?", a: "Include the campaign name, deliverable publish dates, and a 50% upfront deposit line item for first-time sponsors." }
+    ]
+  },
+  "upwork-direct-client-invoice": {
+    title: "Free Direct Client Invoice Generator for Freelancers – LedgerMint",
+    metaDescription: "Transitioning repeat clients off marketplaces? Generate clean, zero-fee PDF invoices in USD, GBP, EUR, CAD, or AUD with no signup required.",
+    h1: "Free Direct Client Invoice Generator",
+    subtitle: "Send clean, professional invoices to direct clients in 15 seconds with zero platform commissions.",
+    countryBadge: "🚀 Independent Freelancers • Multi-Currency",
+    defaultCurrency: "$",
+    defaultTaxRate: 0,
+    guideHeading: "Moving Repeat Clients to Direct Billing Smoothly",
+    introParagraph: "When working with long-term direct clients outside freelance marketplaces, sending a clean, itemized PDF invoice with clear Net-15 payment instructions keeps your workflow professional and fee-free.",
+    checklist: [
+      { label: "Itemized Milestone Summary", detail: "Summarize completed deliverables clearly so client accounting teams approve payment on the first review." },
+      { label: "Zero-Friction Payment Notes", detail: "Include direct bank transfer or multi-currency receiving details so clients can pay without creating new accounts." }
+    ],
+    faq: [
+      { q: "What payment terms work best for direct freelance clients?", a: "Net-15 is the industry standard for established direct clients, while 50% upfront / 50% on delivery works best for new projects." }
+    ]
+  },
+
 };
