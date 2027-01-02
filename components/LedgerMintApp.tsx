@@ -243,7 +243,7 @@ export function LedgerMintWorkspace({ defaultCurrency = "$", defaultTaxRate = 0 
 
     if (!isPro) {
       doc.setFontSize(8.5);
-      doc.text("Created free with LedgerMint — Upgrade to Pro to remove watermark", 14, 286);
+      doc.text("Created free with LedgerMint (https://ledgermint-m1ft.vercel.app/) — Upgrade to Pro to remove watermark", 14, 286);
       setDownloadedTip(true);
     }
     doc.save(`${docNum}.pdf`);
